@@ -16,19 +16,21 @@ Bản app Android của web BJT Niwa. App chạy toàn bộ trang web ngay trong
 2. *File → Open*, chọn thư mục `bjt-niwa-android`, đợi Gradle tải xong.
 3. Cắm điện thoại (bật *USB debugging*) rồi bấm ▶ **Run**, hoặc *Build → Build APK(s)* để lấy file APK trong `app/build/outputs/apk/debug/`.
 
-## App làm được gì
+## App làm được gì (bản 3.0)
 
-- Đầy đủ chức năng của web: đăng nhập, tạo thẻ tiếng Nhật và tiếng Anh, bộ thẻ có sẵn, học thẻ, kiểm tra, khu vườn trồng cây, tìm kiếm, chọn nhiều để xóa.
-- **Nhập Excel chạy được không cần mạng** (bộ đọc Excel có sẵn trong app). Nút chọn file mở trình quản lý file của Android.
-- **Nút loa phát âm** dùng giọng đọc (Text-to-Speech) của Android. Nếu máy chưa có giọng tiếng Nhật: *Cài đặt → Quản lý chung → Chuyển văn bản thành giọng nói* (tên mục tùy máy), tải thêm gói tiếng Nhật.
-- Nút **Back** của Android đóng cửa sổ đang mở trong app trước, rồi mới thoát app.
+- Đầy đủ chức năng của web bjt-niwa.vercel.app: thẻ đã tạo, bộ thẻ có sẵn, chép chính tả (ô chữ theo từng từ), điền từ, **luyện đề JLPT**, **JSTQB** (lộ trình 42 ngày, nội dung học, thuật ngữ Nhật–Việt–Anh, luyện tập, thi thử), tổng hợp lỗi Study4, khu vườn, kế hoạch.
+- **Đăng nhập cùng tài khoản với bản web**: thẻ, khu vườn, kế hoạch, kết quả làm bài… đồng bộ qua database chung.
+- **Nhập Excel chạy được không cần mạng** (bộ đọc Excel có sẵn trong app).
+- **Nút loa** dùng giọng đọc (Text-to-Speech) của Android. Nếu máy chưa có giọng tiếng Nhật: *Cài đặt → Chuyển văn bản thành giọng nói*, tải thêm gói tiếng Nhật.
+- **Từ vựng trên thanh thông báo, màn hình khoá và ô nổi** trên các app khác.
+- Nút **Back** của Android: đóng cửa sổ đang mở, thoát trang chép chính tả / làm đề (bài làm dở được lưu), về trang thẻ, rồi mới thoát app.
 
-## Khác với bản web trên claude.ai
+## Khác với bản web
 
-- **Dữ liệu lưu riêng trong app trên máy đó**, không đồng bộ với bản web trên claude.ai. Gỡ app hoặc xóa dữ liệu app sẽ mất thẻ và khu vườn.
-- **Không có chức năng quét ảnh bằng AI**, vì chức năng này cần chạy bên trong claude.ai. Nút này tự ẩn trong app.
-- Phông chữ đẹp (Google Fonts) cần mạng ở lần mở đầu; không có mạng app vẫn chạy với phông của máy.
+- File đề luyện đề (PDF/TXT/MP3), bài chép chính tả PDF, API key Gemini/OpenRouter và phiên Study4 chỉ lưu trong app trên máy đó, cần nhập lại trong app.
+- Không có nhận diện giọng nói (Luyện nói) vì WebView Android không hỗ trợ.
+- Phông chữ đẹp (Google Fonts), đọc PDF và đồng bộ cần mạng.
 
 ## Cập nhật app sau này
 
-Khi web có bản mới: tải file HTML mới, đổi tên thành `index.html`, thay vào `app/src/main/assets/` (giữ đoạn `<script>` nối giọng đọc Android ở đầu file và dòng `s.src = 'xlsx.full.min.js'`), tăng `versionCode` trong `app/build.gradle.kts`, rồi dựng lại APK.
+Khi web có bản mới: tải file HTML mới, đổi tên thành `index.html`, thay vào `app/src/main/assets/` (chèn lại đoạn `<script>` nối giọng đọc Android ngay sau thẻ `<title>` và đổi dòng tải Excel thành `s.src = 'xlsx.full.min.js'`), tăng `versionCode` trong `app/build.gradle.kts`, rồi dựng lại APK.

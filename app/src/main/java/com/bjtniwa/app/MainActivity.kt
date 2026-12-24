@@ -104,11 +104,12 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        /* Nút Back: đóng cửa sổ đang mở trong trang trước, nếu không có thì thoát app */
+        /* Nút Back: đóng cửa sổ / trang con đang mở (chép chính tả, làm đề…), về trang thẻ, rồi mới thoát app */
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
                 web.evaluateJavascript(
-                    "(function(){var m=document.getElementById('modal-root');" +
+                    "(function(){if(typeof window.niwaBack==='function')return window.niwaBack();" +
+                        "var m=document.getElementById('modal-root');" +
                         "if(m&&m.innerHTML&&typeof closeModal==='function'){closeModal();return 1}return 0})()"
                 ) { r ->
                     if (r != "1") {

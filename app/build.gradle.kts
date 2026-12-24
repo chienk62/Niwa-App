@@ -11,8 +11,8 @@ android {
         applicationId = "com.bjtniwa.app"
         minSdk = 26
         targetSdk = 34
-        versionCode = 24
-        versionName = "2.2"
+        versionCode = 30
+        versionName = "3.0"
     }
 
     buildTypes {
